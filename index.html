@@ -254,7 +254,7 @@
             isAdmin: false,
             user: null,
             teams: [...initialTeams], 
-            rounds: Array.from({length: 4}, (_, i) => ({ round: i + 1, matches: [] })),
+            rounds: Array.from({length: 5}, (_, i) => ({ round: i + 1, matches: [] })),
             knockout: { playoffs: [], r16: [], qf: [], sf: [], final: [] },
             currentRound: 1,
             activeTab: 'standing',
@@ -317,6 +317,7 @@
                             }
                             if (data.rounds) {
                                 data.rounds = data.rounds.map(r => ({ ...r, matches: r.matches.filter(m => m.h < 36 && m.a < 36) }));
+                                while (data.rounds.length < 5) data.rounds.push({ round: data.rounds.length + 1, matches: [] });
                             }
                             Object.assign(window.state, data);
                             refreshUI();
@@ -500,7 +501,7 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        <button onclick="generateFixtures()" class="py-4 bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-blue-600/20">Generate 4 Rounds</button>
+                        <button onclick="generateFixtures()" class="py-4 bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-blue-600/20">Generate 5 Rounds</button>
                         <button onclick="startLeague()" class="py-4 bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition-all rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-emerald-600/20">Start League</button>
                     </div>
                     <button onclick="resetTournament()" class="w-full py-4 bg-red-600/10 hover:bg-red-600/20 text-red-500 rounded-2xl font-black text-[9px] uppercase tracking-widest border border-red-500/10 transition-all">Reset All Tournament Data</button>
@@ -691,9 +692,9 @@
 
             window.showModal(
                 "ပွဲစဉ်ဇယား ထုတ်ရန် အတည်ပြုချက်",
-                `လက်ရှိ စာရင်းသွင်းထားသူ Manager ${activeTeams.length} ဦးအတွက် အချင်းချင်း ပွဲစဉ်လုံးဝမထပ်စေဘဲ Round 4 အထိ Fixtures များ စနစ်တကျ ဖန်တီးမလား?`,
+                `လက်ရှိ စာရင်းသွင်းထားသူ Manager ${activeTeams.length} ဦးအတွက် အချင်းချင်း ပွဲစဉ်လုံးဝမထပ်စေဘဲ Round 5 အထိ Fixtures များ စနစ်တကျ ဖန်တီးမလား?`,
                 () => {
-                    window.state.rounds = Array.from({length: 4}, (_, i) => ({ round: i + 1, matches: [] }));
+                    window.state.rounds = Array.from({length: 5}, (_, i) => ({ round: i + 1, matches: [] }));
 
                     let scheduleTeams = [...activeTeams].sort(() => Math.random() - 0.5);
                     let N = scheduleTeams.length;
@@ -705,7 +706,7 @@
                     }
 
                     const maxPossibleRounds = N - 1;
-                    const roundsToCreate = Math.min(4, maxPossibleRounds);
+                    const roundsToCreate = Math.min(5, maxPossibleRounds);
 
                     for (let r = 0; r < roundsToCreate; r++) {
                         const roundMatches = [];
@@ -817,7 +818,7 @@
                 "ပြိုင်ပွဲဝင် စာရင်းများ၊ ရမှတ်ဇယားများနှင့် ပွဲစဉ်ဇယားများ အားလုံးကို ဖျက်ပြီး မူလအတိုင်း (Fixed Teams/Logos/Telegrams များဖြင့်) ပြန်လည်စတင်ရန် သေချာပါသလား?",
                 () => {
                     window.state.isLeagueStarted = false;
-                    window.state.rounds = Array.from({length: 4}, (_, i) => ({ round: i + 1, matches: [] }));
+                    window.state.rounds = Array.from({length: 5}, (_, i) => ({ round: i + 1, matches: [] }));
                     window.state.knockout = { playoffs: [], r16: [], qf: [], sf: [], final: [] };
                     window.state.potr = {};
                     window.state.teams = [...initialTeams];
@@ -847,7 +848,7 @@
 
         window.updateKOMatch = (stage, idx, field, val) => { window.state.knockout[stage][idx][field] = field.startsWith('s') ? (val === "" ? null : parseInt(val)) : val; saveToCloud(); refreshUI(); };
         window.changeTab = t => { window.state.activeTab = t; refreshUI(); };
-        window.moveRound = d => { const n = window.state.currentRound + d; if(n > 0 && n <= 4) { window.state.currentRound = n; refreshUI(); } };
+        window.moveRound = d => { const n = window.state.currentRound + d; if(n > 0 && n <= 5) { window.state.currentRound = n; refreshUI(); } };
         
         window.adminLogin = () => {
             const pass = prompt("Password?");
