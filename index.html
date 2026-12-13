@@ -311,7 +311,7 @@
                                         telegram: matchedTelegram
                                     };
                                 });
-                                data.teams = mergedTeams;
+                                data.teams = mergedTeams.map(team => /^(real )?betis$/i.test(team.name.trim()) ? { ...team, player: "LEVI AOT", telegram: "Hahahiee" } : team);
                             } else {
                                 data.teams = [...initialTeams];
                             }
