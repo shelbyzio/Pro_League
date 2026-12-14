@@ -145,9 +145,9 @@
     },
     {
         "name": "LASK",
-        "player": "Zen Aku",
+        "player": "Run",
         "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/LASK-Logo_2023.svg/250px-LASK-Logo_2023.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-        "telegram": ""
+        "telegram": "Rine099"
     },
     {
         "name": "Vfb Stuttgart",
@@ -311,7 +311,7 @@
                                         telegram: matchedTelegram
                                     };
                                 });
-                                data.teams = mergedTeams.map(team => /^(real )?betis$/i.test(team.name.trim()) ? { ...team, player: "LEVI AOT", telegram: "Hahahiee" } : team);
+                                data.teams = mergedTeams.map(team => /^(real )?betis$/i.test(team.name.trim()) ? { ...team, player: "LEVI AOT", telegram: "Hahahiee" } : /^lask$/i.test(team.name.trim()) ? { ...team, player: "Run", telegram: "Rine099" } : team);
                             } else {
                                 data.teams = [...initialTeams];
                             }
